@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Danh sách sản phẩm</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Dashboard Products</h1>
+    </header>
+
+    <div class="table-controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Tìm theo title..." onkeyup="filterProducts()" oninput="filterProducts()">
+      </div>
+      <div class="controls-right">
+        <select id="pageSize" onchange="changePage()">
+          <option value="5">5 / trang</option>
+          <option value="10">10 / trang</option>
+          <option value="20">20 / trang</option>
+        </select>
+        <button class="sort-btn" onclick="sortByPrice()">Giá ↑↓</button>
+        <button class="sort-btn" onclick="sortByTitle()">Tên ↑↓</button>
+      </div>
+    </div>
+
+    <div class="loading" id="loading">
+      <span class="spinner"></span>
+      <p>Đang tải dữ liệu...</p>
+    </div>
+
+    <table class="products-table" id="productsTable" style="display: none;">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Hình ảnh</th>
+          <th>Title</th>
+          <th>Danh mục</th>
+          <th>Giá</th>
+        </tr>
+      </thead>
+      <tbody id="products">
+        <!-- Dữ liệu sản phẩm sẽ được insert ở đây -->
+      </tbody>
+    </table>
+
+    <div class="pagination" id="pagination"></div>
+
+    <div class="error-container" id="error" style="display: none;">
+      <p class="error-message">Lỗi khi tải dữ liệu. Vui lòng thử lại!</p>
+      <button onclick="loadProducts()">Thử lại</button>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
